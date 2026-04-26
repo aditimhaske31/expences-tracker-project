@@ -1,0 +1,36 @@
+{
+  "name": "personal-budgeting-forecaster",
+  "description": "Personal Budgeting and Expense Forecaster - Track, manage, and predict your financial future",
+  "version": "1.0.0",
+  "description": "Expensly",
+  "main": "index.html",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "keywords": [
+    "budget",
+    "finance",
+    "expense-tracker",
+    "javascript",
+    "html5",
+    "css3",
+    "chart.js"
+  ],
+  "author": "Expensly Team",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.0",
+    "nodemon": "^3.1.10",
+    "serve": "^14.2.0"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.18.3"
+  }
+}

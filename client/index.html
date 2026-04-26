@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Budgeting and Expense Forecaster</title>
+    <meta name="description" content="Track expenses, set budgets, and forecast your financial future with our intelligent budget management platform.">
+    <meta name="keywords" content="budget tracker, expense forecaster, personal finance, money management">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="landing-container">
+        <div class="landing-gradient-overlay"></div>
+        <div class="landing-content">
+            <div class="landing-hero">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h1 class="logo-text">Personal Budgeting & Expense Forecaster</h1>
+                </div>
+                <h2 class="hero-title">The smart way to <span class="highlight">manage and forecast your finances</span></h2>
+                <p class="hero-subtitle">Track expenses, set budgets, and predict your financial future with our intelligent budget management and forecasting platform.</p>
+            </div>
+
+            <div class="auth-forms">
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form active">
+                    <div class="auth-card">
+                        <div class="auth-card-header">
+                            <h3>Sign in to your account</h3>
+                        </div>
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label class="form-label">Email address</label>
+                                <input type="email" class="form-input" id="loginEmail" placeholder="name@company.com" value="demo@budget.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Password</label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" value="demo123" required>
+                                    <button type="button" class="password-toggle" id="loginPasswordToggle" aria-label="Toggle password visibility">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                        </form>
+                        <div class="auth-footer">
+                            <p>Don't have an account? <a href="#" id="show-signup" class="auth-link">Create account</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-form" class="auth-form">
+                    <div class="auth-card">
+                        <div class="auth-card-header">
+                            <h3>Create your account</h3>
+                        </div>
+                        <form id="signupForm">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-input" id="signupName" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email address</label>
+                                <input type="email" class="form-input" id="signupEmail" placeholder="name@company.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Password</label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" class="form-input" id="signupPassword" placeholder="Create a password" required>
+                                    <button type="button" class="password-toggle" id="signupPasswordToggle" aria-label="Toggle password visibility">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <!-- Password Strength Indicator -->
+                                <div id="password-rules" class="password-rules">
+                                    <div class="password-rule" id="rule-length">
+                                        <i class="fas fa-circle rule-icon"></i>
+                                        <span>At least 8 characters</span>
+                                    </div>
+                                    <div class="password-rule" id="rule-uppercase">
+                                        <i class="fas fa-circle rule-icon"></i>
+                                        <span>At least 1 uppercase letter (A-Z)</span>
+                                    </div>
+                                    <div class="password-rule" id="rule-lowercase">
+                                        <i class="fas fa-circle rule-icon"></i>
+                                        <span>At least 1 lowercase letter (a-z)</span>
+                                    </div>
+                                    <div class="password-rule" id="rule-number">
+                                        <i class="fas fa-circle rule-icon"></i>
+                                        <span>At least 1 number (0-9)</span>
+                                    </div>
+                                    <div class="password-rule" id="rule-special">
+                                        <i class="fas fa-circle rule-icon"></i>
+                                        <span>At least 1 special character (@ # $ % & !)</span>
+                                    </div>
+                                    <div class="password-rule" id="rule-spaces">
+                                        <i class="fas fa-circle rule-icon"></i>
+                                        <span>No spaces allowed</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full" id="signupButton" disabled>Create Account</button>
+                        </form>
+                        <div class="auth-footer">
+                            <p>Already have an account? <a href="#" id="show-login" class="auth-link">Sign in</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-container-small">
+                    <div class="logo-icon-small">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span class="logo-text-small">Budget Forecaster</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="dark-mode-toggle" class="btn-icon" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-profile-header" id="user-profile-header">
+                    <img src="" alt="Profile" class="user-avatar-small" id="user-avatar-small">
+                    <span class="user-name" id="user-name">Demo User</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-section="dashboard">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="profile">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="income">
+                        <i class="fas fa-arrow-trend-up"></i>
+                        <span>Add Income</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="expenses">
+                        <i class="fas fa-arrow-trend-down"></i>
+                        <span>Add Expense</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="transactions">
+                        <i class="fas fa-list-ul"></i>
+                        <span>Transactions</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="budget">
+                        <i class="fas fa-gauge-high"></i>
+                        <span>Budget</span>
+                    </a>
+                    <a href="#" class="nav-item" data-section="savings">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Savings Goals</span>
+                    </a>
+                    <a href="#" class="nav-item nav-item-ai" data-section="ai-forecast">
+                        <i class="fas fa-brain"></i>
+                        <span>AI Forecaster</span>
+                    </a>
+                    
+                    <div class="sidebar-divider"></div>
+                    
+                    <a href="#" class="nav-item nav-item-logout" id="logout-btn-sidebar">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Profile Section -->
+                <section id="profile-section" class="content-section">
+                    <div class="section-header">
+                        <h2>My Profile</h2>
+                        <p class="section-description">Manage your account and view financial summary</p>
+                    </div>
+
+                    <div class="profile-grid">
+                        <!-- Profile Card -->
+                        <div class="profile-card">
+                            <div class="profile-header-card">
+                                <h3>Personal Information</h3>
+                                <button class="btn btn-secondary btn-small" id="edit-profile-btn">
+                                    <i class="fas fa-edit"></i> Edit Profile
+                                </button>
+                            </div>
+                            
+                            <div class="profile-avatar-section">
+                                <div class="profile-avatar-container">
+                                    <img src="" alt="Profile Photo" class="profile-avatar" id="profile-avatar">
+                                    <button class="avatar-upload-btn" id="avatar-upload-btn" style="display: none;">
+                                        <i class="fas fa-camera"></i>
+                                    </button>
+                                    <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+                                </div>
+                            </div>
+
+                            <div class="profile-details" id="profile-details-view">
+                                <div class="profile-detail-item">
+                                    <label><i class="fas fa-user"></i> Full Name</label>
+                                    <p id="profile-name-display">Demo User</p>
+                                </div>
+                                <div class="profile-detail-item">
+                                    <label><i class="fas fa-envelope"></i> Email Address</label>
+                                    <p id="profile-email-display">demo@budget.com</p>
+                                </div>
+                                <div class="profile-detail-item">
+                                    <label><i class="fas fa-calendar"></i> Member Since</label>
+                                    <p id="profile-joined-display">January 2024</p>
+                                </div>
+                            </div>
+
+                            <div class="profile-edit-form" id="profile-edit-form" style="display: none;">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-input" id="edit-profile-name" placeholder="Enter your name">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Monthly Budget</label>
+                                    <input type="number" class="form-input" id="edit-monthly-budget" placeholder="Enter monthly budget" min="0" step="100">
+                                    <small class="form-hint">Set your target monthly spending limit</small>
+                                </div>
+                                <div class="profile-edit-actions">
+                                    <button class="btn btn-primary" id="save-profile-btn">
+                                        <i class="fas fa-check"></i> Save Changes
+                                    </button>
+                                    <button class="btn btn-secondary" id="cancel-edit-btn">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Financial Summary Card -->
+                        <div class="profile-card">
+                            <div class="profile-header-card">
+                                <h3>Financial Summary</h3>
+                                <span class="summary-badge">This Month</span>
+                            </div>
+
+                            <div class="financial-summary">
+                                <div class="summary-item">
+                                    <div class="summary-icon income">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </div>
+                                    <div class="summary-content">
+                                        <label>Total Income</label>
+                                        <p class="summary-value income" id="profile-total-income">₹0.00</p>
+                                    </div>
+                                </div>
+
+                                <div class="summary-item">
+                                    <div class="summary-icon expense">
+                                        <i class="fas fa-arrow-down"></i>
+                                    </div>
+                                    <div class="summary-content">
+                                        <label>Total Expenses</label>
+                                        <p class="summary-value expense" id="profile-total-expenses">₹0.00</p>
+                                    </div>
+                                </div>
+
+                                <div class="summary-item">
+                                    <div class="summary-icon balance">
+                                        <i class="fas fa-wallet"></i>
+                                    </div>
+                                    <div class="summary-content">
+                                        <label>Remaining Balance</label>
+                                        <p class="summary-value balance" id="profile-remaining-balance">₹0.00</p>
+                                    </div>
+                                </div>
+
+                                <div class="summary-item">
+                                    <div class="summary-icon budget">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="summary-content">
+                                        <label>Monthly Budget</label>
+                                        <p class="summary-value" id="profile-monthly-budget">₹0.00</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="budget-progress-section">
+                                <div class="progress-header">
+                                    <span>Budget Utilization</span>
+                                    <span class="progress-percentage" id="budget-utilization-percentage">0%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" id="budget-utilization-bar" style="width: 0%"></div>
+                                </div>
+                                <p class="progress-hint" id="budget-utilization-hint">You've used 0% of your monthly budget</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions Card -->
+                        <div class="profile-card">
+                            <div class="profile-header-card">
+                                <h3>Quick Actions</h3>
+                            </div>
+
+                            <div class="quick-actions-grid">
+                                <button class="quick-action-btn" data-section="income">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span>Add Income</span>
+                                </button>
+                                <button class="quick-action-btn" data-section="expenses">
+                                    <i class="fas fa-minus-circle"></i>
+                                    <span>Add Expense</span>
+                                </button>
+                                <button class="quick-action-btn" data-section="budget">
+                                    <i class="fas fa-sliders-h"></i>
+                                    <span>Set Budget</span>
+                                </button>
+                                <button class="quick-action-btn" data-section="savings">
+                                    <i class="fas fa-piggy-bank"></i>
+                                    <span>Savings Goal</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Account Actions Card -->
+                        <div class="profile-card">
+                            <div class="profile-header-card">
+                                <h3>Account Actions</h3>
+                            </div>
+
+                            <div class="account-actions">
+                                <button class="account-action-btn" id="export-data-btn">
+                                    <i class="fas fa-download"></i>
+                                    <span>Export Data</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                <button class="account-action-btn" id="change-password-btn">
+                                    <i class="fas fa-key"></i>
+                                    <span>Change Password</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                <button class="account-action-btn danger" id="logout-btn">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span>Logout</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <div class="section-header">
+                        <h2>Financial Overview</h2>
+                        <p class="section-description">Track your income, expenses, and savings at a glance</p>
+                    </div>
+
+                    <!-- Financial Overview Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card income-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                                <h3>Total Income</h3>
+                            </div>
+                            <p class="stat-value" id="total-income">₹0</p>
+                            <div class="stat-footer">
+                                <span class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i> This month
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card expense-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <h3>Total Expenses</h3>
+                            </div>
+                            <p class="stat-value" id="total-expenses">₹0</p>
+                            <div class="stat-footer">
+                                <span class="stat-change negative">
+                                    <i class="fas fa-arrow-down"></i> This month
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card balance-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <h3>Current Balance</h3>
+                            </div>
+                            <p class="stat-value" id="current-balance">₹0</p>
+                            <div class="stat-footer">
+                                <span class="stat-change">Available funds</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card savings-card">
+                            <div class="stat-header">
+                                <div class="stat-icon">
+                                    <i class="fas fa-piggy-bank"></i>
+                                </div>
+                                <h3>Total Savings</h3>
+                            </div>
+                            <p class="stat-value" id="total-savings">₹0</p>
+                            <div class="stat-footer">
+                                <span class="stat-change">Across all goals</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Spending by Category</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="expense-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Income vs Expenses</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="income-expense-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="recent-transactions">
+                        <div class="section-header">
+                            <h3>Recent Transactions</h3>
+                            <a href="#" class="view-all-link" data-section="transactions">View all</a>
+                        </div>
+                        <div id="recent-transactions-list" class="transactions-list">
+                            <!-- Recent transactions will be populated here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Income Section -->
+                <section id="income-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Add Income</h2>
+                        <p class="section-description">Record your income sources</p>
+                    </div>
+                    <div class="form-container">
+                        <form id="income-form" class="modern-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Description</label>
+                                    <input type="text" class="form-input" id="income-description" placeholder="E.g., Monthly Salary, Freelance Project" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Amount (₹)</label>
+                                    <input type="number" class="form-input" id="income-amount" placeholder="0.00" min="0" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Category</label>
+                                    <select class="form-input" id="income-category" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Job">Job/Salary</option>
+                                        <option value="Freelance">Freelance</option>
+                                        <option value="Investment">Investment</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Date</label>
+                                    <input type="date" class="form-input" id="income-date" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Income
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Expenses Section -->
+                <section id="expenses-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Add Expense</h2>
+                        <p class="section-description">Track your spending</p>
+                    </div>
+                    <div class="form-container">
+                        <form id="expense-form" class="modern-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Description</label>
+                                    <input type="text" class="form-input" id="expense-description" placeholder="E.g., Groceries, Dinner" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Amount (₹)</label>
+                                    <input type="number" class="form-input" id="expense-amount" placeholder="0.00" min="0" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Category</label>
+                                    <select class="form-input" id="expense-category" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Food">Food & Dining</option>
+                                        <option value="Rent">Rent & Housing</option>
+                                        <option value="Travel">Travel & Transport</option>
+                                        <option value="Entertainment">Entertainment</option>
+                                        <option value="Utilities">Utilities</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Date</label>
+                                    <input type="date" class="form-input" id="expense-date" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Expense
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Transactions Section -->
+                <section id="transactions-section" class="content-section">
+                    <div class="section-header">
+                        <h2>All Transactions</h2>
+                        <p class="section-description">View and manage your transaction history</p>
+                    </div>
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <label class="form-label">Category</label>
+                            <select id="filter-category" class="form-input">
+                                <option value="">All Categories</option>
+                                <option value="Food">Food & Dining</option>
+                                <option value="Rent">Rent & Housing</option>
+                                <option value="Travel">Travel & Transport</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Job">Job/Salary</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Investment">Investment</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label class="form-label">Type</label>
+                            <select id="filter-type" class="form-input">
+                                <option value="">All Types</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="all-transactions-list" class="transactions-list">
+                        <!-- All transactions will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Budget Section -->
+                <section id="budget-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Budget Management</h2>
+                        <p class="section-description">Set spending limits and track your progress</p>
+                    </div>
+
+                    <div class="form-container">
+                        <h3 class="subsection-title">Set Monthly Budget</h3>
+                        <form id="budget-form" class="modern-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Category</label>
+                                    <select class="form-input" id="budget-category" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Food">Food & Dining</option>
+                                        <option value="Entertainment">Entertainment</option>
+                                        <option value="Travel">Travel & Transport</option>
+                                        <option value="Utilities">Utilities</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Budget Limit (₹)</label>
+                                    <input type="number" class="form-input" id="budget-limit" placeholder="0.00" min="0" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-check"></i> Set Budget
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="budget-progress-container">
+                        <h3 class="subsection-title">Budget Progress</h3>
+                        <div id="budget-progress-list" class="budget-list">
+                            <!-- Budget progress will be populated here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Savings Goals Section -->
+                <section id="savings-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Savings Goals</h2>
+                        <p class="section-description">Set targets and track your progress toward financial goals</p>
+                    </div>
+
+                    <div class="form-container">
+                        <h3 class="subsection-title">Create New Savings Goal</h3>
+                        <form id="savings-form" class="modern-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Goal Title</label>
+                                    <input type="text" class="form-input" id="savings-title" placeholder="E.g., Emergency Fund, Vacation" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Target Amount (₹)</label>
+                                    <input type="number" class="form-input" id="savings-target" placeholder="0.00" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Current Amount (₹)</label>
+                                    <input type="number" class="form-input" id="savings-current" placeholder="0.00" min="0" value="0">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Target Date</label>
+                                    <input type="date" class="form-input" id="savings-deadline" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-bullseye"></i> Create Goal
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="savings-goals-container">
+                        <h3 class="subsection-title">Your Savings Goals</h3>
+                        <div id="savings-goals-list" class="savings-list">
+                            <!-- Savings goals will be populated here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Forecaster Section -->
+                <section id="ai-forecast-section" class="content-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>
+                                <i class="fas fa-brain"></i> AI Expense Forecaster
+                            </h2>
+                            <p class="section-description">Predict future expenses using intelligent AI analysis</p>
+                        </div>
+                        <button class="btn btn-primary" id="generateForecastBtn">
+                            <i class="fas fa-robot"></i> Generate Forecast
+                        </button>
+                    </div>
+
+                    <!-- Forecast Overview Cards -->
+                    <div class="forecast-overview">
+                        <div class="forecast-card">
+                            <div class="forecast-card-header">
+                                <div class="forecast-icon predicted">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <h4>Next Month Prediction</h4>
+                                    <p class="forecast-date" id="nextMonthDate">Loading...</p>
+                                </div>
+                            </div>
+                            <div class="forecast-value" id="nextMonthForecast">₹0.00</div>
+                            <div class="forecast-trend" id="nextMonthTrend">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>0%</span> from current month
+                            </div>
+                        </div>
+
+                        <div class="forecast-card">
+                            <div class="forecast-card-header">
+                                <div class="forecast-icon current">
+                                    <i class="fas fa-calendar-day"></i>
+                                </div>
+                                <div>
+                                    <h4>Current Month Average</h4>
+                                    <p class="forecast-date">Actual spending</p>
+                                </div>
+                            </div>
+                            <div class="forecast-value" id="currentMonthAverage">₹0.00</div>
+                            <div class="forecast-trend neutral">
+                                <i class="fas fa-minus"></i>
+                                <span>Baseline reference</span>
+                            </div>
+                        </div>
+
+                        <div class="forecast-card">
+                            <div class="forecast-card-header">
+                                <div class="forecast-icon accuracy">
+                                    <i class="fas fa-bullseye"></i>
+                                </div>
+                                <div>
+                                    <h4>Model Accuracy</h4>
+                                    <p class="forecast-date">Prediction reliability</p>
+                                </div>
+                            </div>
+                            <div class="forecast-value" id="modelAccuracy">0%</div>
+                            <div class="forecast-trend" id="accuracyTrend">
+                                <i class="fas fa-check-circle"></i>
+                                <span id="accuracyLabel">Good</span> confidence level
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Insights Panel -->
+                    <div class="ai-insights-panel">
+                        <div class="insights-header">
+                            <h3>
+                                <i class="fas fa-lightbulb"></i> AI Insights & Recommendations
+                            </h3>
+                        </div>
+                        <div id="aiInsightsList" class="insights-list">
+                            <div class="insight-item info">
+                                <i class="fas fa-info-circle"></i>
+                                <div>
+                                    <h4>Waiting for forecast</h4>
+                                    <p>Click "Generate Forecast" to get AI-powered predictions and insights</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forecast Charts -->
+                    <div class="charts-grid">
+                        <div class="chart-card forecast-chart-card">
+                            <div class="chart-header">
+                                <h3>
+                                    <i class="fas fa-chart-area"></i> Expense Forecast Trend
+                                </h3>
+                                <div class="chart-legend">
+                                    <span class="legend-item">
+                                        <span class="legend-color actual"></span> Actual
+                                    </span>
+                                    <span class="legend-item">
+                                        <span class="legend-color predicted"></span> Predicted
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="forecastTrendChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card forecast-chart-card">
+                            <div class="chart-header">
+                                <h3>
+                                    <i class="fas fa-chart-pie"></i> Category-wise Predictions
+                                </h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="categoryForecastChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spending Alerts -->
+                    <div class="spending-alerts">
+                        <div class="alerts-header">
+                            <h3>
+                                <i class="fas fa-exclamation-triangle"></i> Overspending Alerts
+                            </h3>
+                        </div>
+                        <div id="spendingAlertsList" class="alerts-list">
+                            <div class="alert-item neutral">
+                                <i class="fas fa-shield-check"></i>
+                                <div>
+                                    <h4>All Good!</h4>
+                                    <p>No overspending alerts at this time. Generate forecast to see predictions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forecast History -->
+                    <div class="forecast-history">
+                        <div class="history-header">
+                            <h3>
+                                <i class="fas fa-history"></i> Forecast History
+                            </h3>
+                            <button class="btn btn-secondary btn-small" id="clearHistoryBtn">
+                                <i class="fas fa-trash"></i> Clear History
+                            </button>
+                        </div>
+                        <div id="forecastHistoryList" class="history-list">
+                            <div class="empty-state">
+                                <i class="fas fa-clock"></i>
+                                <h3>No forecast history</h3>
+                                <p>Your prediction history will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
